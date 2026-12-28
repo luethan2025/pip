@@ -1,0 +1,7 @@
+datasets
+torch
+torchvision
+torchcodec
+nerfstudio
+huggingface_hub
+yt-dlp[default]
