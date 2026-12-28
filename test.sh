@@ -36,7 +36,7 @@ else:
 
 print("******************************************")
 PY
-
 echo ""
+
 echo "********** NVIDIA Driver **********"
 nvidia-smi
