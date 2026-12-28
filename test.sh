@@ -10,7 +10,7 @@ export LIBRARY_PATH=$CONDA_PREFIX/targets/x86_64-linux/lib:$CONDA_PREFIX/lib${LI
 export TORCH_CUDA_ARCH_LIST=12.0
 export MAX_JOBS=1
 
-echo "CUDA_HOME:           $CUDA_HOME"
+echo "CUDA_HOME:            $CUDA_HOME"
 echo "TORCH_CUDA_ARCH_LIST: $TORCH_CUDA_ARCH_LIST"
 echo "MAX_JOBS:             $MAX_JOBS"
 
