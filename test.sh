@@ -37,17 +37,17 @@ print("+------------------------------------------------------------------------
 print(f"| {'PyTorch':<88}|")
 print("+--------------------------------+--------------------------------------------------------+")
 
-row("PyTorch version", torch.__version__)
-row("CUDA version", torch.version.cuda)
-row("CUDA available", torch.cuda.is_available())
+row("PyTorch Version", torch.__version__)
+row("CUDA Version", torch.version.cuda)
+row("CUDA Available", torch.cuda.is_available())
 
 if torch.cuda.is_available():
     row("GPU", torch.cuda.get_device_name(0))
-    row("BF16 supported", torch.cuda.is_bf16_supported())
-    row("GPU capability", torch.cuda.get_device_capability(0))
+    row("BF16 Supported", torch.cuda.is_bf16_supported())
+    row("GPU Capability", torch.cuda.get_device_capability(0))
 else:
-    row("GPU", "Not available")
-    row("BF16 supported", "No CUDA GPU available")
+    row("GPU", "Not Available")
+    row("BF16 Supported", "No CUDA GPU available")
 
 print("+--------------------------------+--------------------------------------------------------+")
 PY
