@@ -13,4 +13,6 @@ pip3 install nerfstudio
 pip3 install huggingface_hub
 pip3 install yt-dlp[default]
 
-conda install -y -n base -c conda-forge colmap ffmpeg
+conda install -y -n base -c conda-forge \
+    colmap \
+    ffmpeg
