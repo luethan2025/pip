@@ -1,5 +1,23 @@
 #!/bin/bash
 
+# ********** CUDA **********
+
+echo "********** CUDA **********"
+
+export CUDA_HOME=$CONDA_PREFIX
+export CPATH=$CONDA_PREFIX/targets/x86_64-linux/include${CPATH:+:$CPATH}
+export LIBRARY_PATH=$CONDA_PREFIX/targets/x86_64-linux/lib:$CONDA_PREFIX/lib${LIBRARY_PATH:+:$LIBRARY_PATH}
+export TORCH_CUDA_ARCH_LIST=12.0
+export MAX_JOBS=1
+
+echo "CUDA_HOME:           $CUDA_HOME"
+echo "TORCH_CUDA_ARCH_LIST: $TORCH_CUDA_ARCH_LIST"
+echo "MAX_JOBS:             $MAX_JOBS"
+
+echo "******************************************"
+echo ""
+
+# ********** PyTorch **********
 python - <<'PY'
 import torch
 
