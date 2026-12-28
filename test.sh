@@ -6,7 +6,7 @@
 
 echo "+-----------------------------------------------------------------------------------------+"
 echo "| CUDA                                                                                    |"
-echo "+-----------------------------------------------------------------------------------------+"
+echo "+--------------------------------+--------------------------------------------------------+"
 
 export CUDA_HOME=$CONDA_PREFIX
 export CPATH=$CONDA_PREFIX/targets/x86_64-linux/include${CPATH:+:$CPATH}
@@ -14,11 +14,11 @@ export LIBRARY_PATH=$CONDA_PREFIX/targets/x86_64-linux/lib:$CONDA_PREFIX/lib${LI
 export TORCH_CUDA_ARCH_LIST=12.0
 export MAX_JOBS=1
 
-echo "CUDA_HOME:            $CUDA_HOME"
-echo "TORCH_CUDA_ARCH_LIST: $TORCH_CUDA_ARCH_LIST"
-echo "MAX_JOBS:             $MAX_JOBS"
+printf "| %-30s | %-54.54s |\n" "CUDA_HOME" "$CUDA_HOME"
+printf "| %-30s | %-54.54s |\n" "CUDA Architecture" "$TORCH_CUDA_ARCH_LIST"
+printf "| %-30s | %-54.54s |\n" "MAX_JOBS" "$MAX_JOBS"
 
-echo "+-----------------------------------------------------------------------------------------+"
+echo "+--------------------------------+--------------------------------------------------------+"
 echo ""
 
 # +-----------------------------------------------------------------------------------------+
@@ -28,23 +28,28 @@ echo ""
 python - <<'PY'
 import torch
 
-print("+-----------------------------------------------------------------------------------------+")
-print("| PyTorch                                                                                 |")
-print("+-----------------------------------------------------------------------------------------+")
+W = 89
 
-print(f"PyTorch version:       {torch.__version__}")
-print(f"CUDA version:          {torch.version.cuda}")
-print(f"CUDA available:        {torch.cuda.is_available()}")
+def row(label, value):
+    print(f"| {label:<30} | {str(value):<54.54} |")
+
+print("+-----------------------------------------------------------------------------------------+")
+print(f"| {'PyTorch':<88}|")
+print("+--------------------------------+--------------------------------------------------------+")
+
+row("PyTorch version", torch.__version__)
+row("CUDA version", torch.version.cuda)
+row("CUDA available", torch.cuda.is_available())
 
 if torch.cuda.is_available():
-    print(f"GPU:                   {torch.cuda.get_device_name(0)}")
-    print(f"BF16 supported:        {torch.cuda.is_bf16_supported()}")
-    print(f"GPU capability:        {torch.cuda.get_device_capability(0)}")
+    row("GPU", torch.cuda.get_device_name(0))
+    row("BF16 supported", torch.cuda.is_bf16_supported())
+    row("GPU capability", torch.cuda.get_device_capability(0))
 else:
-    print("GPU:                   Not available")
-    print("BF16 supported:        No CUDA GPU available")
+    row("GPU", "Not available")
+    row("BF16 supported", "No CUDA GPU available")
 
-print("+-----------------------------------------------------------------------------------------+")
+print("+--------------------------------+--------------------------------------------------------+")
 PY
 
 echo ""
@@ -55,16 +60,19 @@ echo ""
 
 echo "+-----------------------------------------------------------------------------------------+"
 echo "| gsplat                                                                                  |"
-echo "+-----------------------------------------------------------------------------------------+"
+echo "+--------------------------------+--------------------------------------------------------+"
 
 if python -m pip show gsplat > /dev/null 2>&1; then
-    echo "gsplat installed"
-    python -c "from gsplat.cuda._backend import _C; print('gsplat OK')"
+    GSPLAT_VERSION=$(python -m pip show gsplat | grep '^Version:' | awk '{print $2}')
+
+    printf "| %-30s | %-54s |\n" "Installed" "Yes"
+
+    python -c "from gsplat.cuda._backend import _C"
 else
-    echo "gsplat NOT installed"
+    printf "| %-30s | %-54s |\n" "Installed" "No"
 fi
 
-echo "+-----------------------------------------------------------------------------------------+"
+echo "+--------------------------------+--------------------------------------------------------+"
 echo ""
 
 # +-----------------------------------------------------------------------------------------+
