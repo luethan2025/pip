@@ -38,5 +38,18 @@ print("******************************************")
 PY
 echo ""
 
+echo "********** gsplat **********"
+
+if python -m pip show gsplat > /dev/null 2>&1; then
+    echo "gsplat installed"
+
+    python -c "from gsplat.cuda._backend import _C; print('gsplat OK')"
+else
+    echo "gsplat NOT installed"
+fi
+
+echo "******************************************"
+echo ""
+
 echo "********** NVIDIA Driver **********"
 nvidia-smi
