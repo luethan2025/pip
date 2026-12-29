@@ -66,6 +66,7 @@ if python -m pip show gsplat > /dev/null 2>&1; then
     GSPLAT_VERSION=$(python -m pip show gsplat | grep '^Version:' | awk '{print $2}')
 
     printf "| %-30s | %-54s |\n" "Installed" "Yes"
+    printf "| %-30s | %-54s |\n" "Version" "$GSPLAT_VERSION"
 
     python -c "from gsplat.cuda._backend import _C"
 else
