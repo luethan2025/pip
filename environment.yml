@@ -8,5 +8,6 @@ dependencies:
   - pip
   - colmap
   - ffmpeg
+  - sqlite
   - pip:
     - -r requirements.txt
